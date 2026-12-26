@@ -15,27 +15,26 @@ public struct PopoverContentView: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HeaderSectionView(store: store)
-                .padding(.horizontal, 14)
-                .padding(.top, 13)
-                .padding(.bottom, 11)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
 
             ControlCenterDivider()
 
             DurationSectionView(store: store)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
 
             ControlCenterDivider()
 
             SettingsSectionView(store: store)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
 
             ControlCenterDivider()
 
             FooterSectionView(store: store, onQuit: onQuit)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 8)
         }
         .frame(width: 304)
         .fixedSize(horizontal: false, vertical: true)
@@ -53,9 +52,9 @@ public struct HeaderSectionView: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .center, spacing: 10) {
+            HStack(alignment: .center, spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 8) {
                         Text("I'll Be Back")
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(.primary)
@@ -64,13 +63,12 @@ public struct HeaderSectionView: View {
                             Circle()
                                 .fill(store.accentColor)
                                 .frame(width: 6, height: 6)
-                                .shadow(color: store.accentColor.opacity(0.6), radius: 3)
                         }
                     }
 
                     if let subtitle = store.statusSubtitle {
                         Text(subtitle)
-                            .font(.system(size: 11.5, weight: .regular))
+                            .font(.system(size: 12, weight: .regular))
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     }
@@ -89,16 +87,16 @@ public struct HeaderSectionView: View {
             if let progress = store.timerProgress {
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
-                        Capsule()
-                            .fill(Color.primary.opacity(0.10))
-                            .frame(height: 3)
+                        RoundedRectangle(cornerRadius: 2, style: .continuous)
+                            .fill(Color.primary.opacity(0.08))
+                            .frame(height: 4)
 
-                        Capsule()
+                        RoundedRectangle(cornerRadius: 2, style: .continuous)
                             .fill(store.accentColor)
-                            .frame(width: max(geo.size.width * progress, 4), height: 3)
+                            .frame(width: max(geo.size.width * progress, 4), height: 4)
                     }
                 }
-                .frame(height: 3)
+                .frame(height: 4)
             }
         }
     }
@@ -129,22 +127,22 @@ public struct ControlCenterSwitchView: View {
             ZStack(alignment: isOn ? .trailing : .leading) {
                 Capsule(style: .continuous)
                     .fill(trackFill)
-                    .frame(width: 42, height: 23)
+                    .frame(width: 40, height: 24)
                     .overlay(
                         Capsule(style: .continuous)
                             .strokeBorder(
-                                isOn ? Color.white.opacity(0.15) : Color.primary.opacity(0.10),
+                                isOn ? Color.clear : Color.primary.opacity(0.08),
                                 lineWidth: 0.8
                             )
                     )
 
                 Circle()
                     .fill(Color.white)
-                    .frame(width: 19, height: 19)
-                    .shadow(color: Color.black.opacity(0.22), radius: 1.5, y: 0.8)
+                    .frame(width: 20, height: 20)
+                    .shadow(color: Color.black.opacity(0.16), radius: 1.5, y: 1)
                     .padding(.horizontal, 2)
             }
-            .animation(.spring(response: 0.22, dampingFraction: 0.78), value: isOn)
+            .animation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.16), value: isOn)
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -163,21 +161,22 @@ public struct DurationSectionView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: store.isDurationExpanded ? 10 : 0) {
+        VStack(alignment: .leading, spacing: store.isDurationExpanded ? 12 : 0) {
             Button {
                 store.isDurationExpanded.toggle()
             } label: {
                 HStack {
                     Text("Duration")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(.secondary)
 
                     Spacer()
 
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 11, weight: .semibold))
+                        .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(.secondary)
                         .rotationEffect(.degrees(store.isDurationExpanded ? 90 : 0))
+                        .animation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.16), value: store.isDurationExpanded)
                 }
                 .contentShape(Rectangle())
             }
@@ -252,8 +251,6 @@ public struct DurationSectionView: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.top, 2)
-                .padding(.bottom, 2)
             }
         }
     }
@@ -264,8 +261,8 @@ public struct DurationGroupDot: View {
 
     public var body: some View {
         Circle()
-            .fill(Color.primary.opacity(0.24))
-            .frame(width: 3, height: 3)
+            .fill(Color.primary.opacity(0.22))
+            .frame(width: 4, height: 4)
     }
 }
 
@@ -322,25 +319,27 @@ public struct DurationTileButton: View {
                     .overlay(
                         shape
                             .strokeBorder(
-                                isDefaultSelected ? accentColor.opacity(0.55) : Color.primary.opacity(isSelected ? 0 : 0.06),
-                                lineWidth: isDefaultSelected ? 1.2 : 0.6
+                                isDefaultSelected ? accentColor.opacity(0.6) : Color.primary.opacity(isSelected ? 0 : 0.08),
+                                lineWidth: isDefaultSelected ? 1.2 : 0.8
                             )
                     )
 
                 if let unit = preset.unitBadge {
                     Text("\(preset.primaryLabel)\(unit)")
-                        .font(.system(size: 10.5, weight: .semibold, design: .rounded))
+                        .font(.system(size: 11, weight: .medium))
                         .monospacedDigit()
                         .foregroundStyle(textColor)
                 } else {
                     Text(preset.primaryLabel)
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(textColor)
                         .offset(y: -0.5)
                 }
             }
-            .frame(width: 29, height: 28)
+            .frame(width: 28, height: 28)
             .contentShape(shape)
+            .animation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.14), value: isSelected)
+            .animation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.14), value: isHovered)
         }
         .buttonStyle(.plain)
         .onHover(perform: onHoverChange)
@@ -366,15 +365,16 @@ public struct SettingsSectionView: View {
             } label: {
                 HStack {
                     Text("Settings")
-                        .font(.system(size: 13, weight: .medium))
+                        .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(.secondary)
 
                     Spacer()
 
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 11, weight: .semibold))
+                        .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(.secondary)
                         .rotationEffect(.degrees(store.isSettingsExpanded ? 90 : 0))
+                        .animation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.16), value: store.isSettingsExpanded)
                 }
                 .contentShape(Rectangle())
             }
@@ -387,9 +387,9 @@ public struct SettingsSectionView: View {
             .accessibilityValue(store.isSettingsExpanded ? "Expanded" : "Collapsed")
 
             if store.isSettingsExpanded {
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 4) {
                     // Group 1: Startup & Controls
-                    SettingsSubheaderView(title: "General & Controls", topPadding: 2)
+                    SettingsSubheaderView(title: "General & controls", topPadding: 4)
 
                     SettingToggleRowView(
                         id: "setting.login",
@@ -440,7 +440,7 @@ public struct SettingsSectionView: View {
                     }
 
                     // Group 2: Display & Appearance
-                    SettingsSubheaderView(title: "Display & Appearance", topPadding: 6)
+                    SettingsSubheaderView(title: "Display & appearance", topPadding: 12)
 
                     SettingToggleRowView(
                         id: "setting.displaysleep",
@@ -476,7 +476,7 @@ public struct SettingsSectionView: View {
                     )
 
                     // Group 3: Power & Battery
-                    SettingsSubheaderView(title: "Power & Battery", topPadding: 6)
+                    SettingsSubheaderView(title: "Power & battery", topPadding: 12)
 
                     SettingToggleRowView(
                         id: "setting.powerconnect",
@@ -511,8 +511,6 @@ public struct SettingsSectionView: View {
                         action: { store.togglePauseOnLowBattery() }
                     )
                 }
-                .padding(.top, 2)
-                .padding(.bottom, 2)
             }
         }
     }
@@ -528,12 +526,11 @@ public struct SettingsSubheaderView: View {
     }
 
     public var body: some View {
-        Text(title.uppercased())
-            .font(.system(size: 10, weight: .semibold, design: .rounded))
-            .tracking(0.5)
-            .foregroundStyle(.secondary.opacity(0.78))
+        Text(title)
+            .font(.system(size: 11, weight: .medium))
+            .foregroundStyle(.secondary)
             .padding(.top, topPadding)
-            .padding(.bottom, 1)
+            .padding(.bottom, 4)
     }
 }
 
@@ -575,7 +572,7 @@ public struct SettingToggleRowView<TrailingContent: View>: View {
         if isOn {
             return accentColor
         }
-        return Color.primary.opacity(colorScheme == .dark ? 0.12 : 0.08)
+        return Color.primary.opacity(colorScheme == .dark ? 0.10 : 0.07)
     }
 
     private var iconForeground: Color {
@@ -586,22 +583,23 @@ public struct SettingToggleRowView<TrailingContent: View>: View {
     }
 
     public var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 12) {
             Button(action: action) {
-                HStack(spacing: 10) {
+                HStack(spacing: 12) {
                     ZStack {
                         Circle()
                             .fill(circleFill)
-                            .frame(width: 26, height: 26)
+                            .frame(width: 24, height: 24)
 
                         Image(systemName: icon)
-                            .font(.system(size: 12, weight: .medium))
+                            .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(iconForeground)
                     }
+                    .animation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.14), value: isOn)
 
                     Text(title)
                         .font(.system(size: 13, weight: .regular))
-                        .foregroundStyle(.primary.opacity(isHovered ? 1.0 : 0.92))
+                        .foregroundStyle(.primary.opacity(isHovered ? 1.0 : 0.90))
                         .lineLimit(1)
 
                     Spacer(minLength: 4)
@@ -614,7 +612,7 @@ public struct SettingToggleRowView<TrailingContent: View>: View {
 
             trailingContent()
         }
-        .padding(.vertical, 1.5)
+        .padding(.vertical, 2)
         .onHover(perform: onHoverChange)
     }
 }
@@ -634,15 +632,15 @@ public struct ShortcutRecorderBadgeView: View {
             Text(store.isRecordingShortcut ? "Press keys…" : store.settings.shortcutConfig.displayString)
                 .font(.system(size: 11, weight: .medium, design: .monospaced))
                 .foregroundStyle(store.isRecordingShortcut ? store.accentColor : .secondary)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2.5)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 2)
                 .background(
-                    RoundedRectangle(cornerRadius: 5, style: .continuous)
-                        .fill(Color.primary.opacity(0.08))
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(Color.primary.opacity(0.06))
                         .overlay(
-                            RoundedRectangle(cornerRadius: 5, style: .continuous)
+                            RoundedRectangle(cornerRadius: 6, style: .continuous)
                                 .strokeBorder(
-                                    store.isRecordingShortcut ? store.accentColor : Color.primary.opacity(0.12),
+                                    store.isRecordingShortcut ? store.accentColor : Color.primary.opacity(0.10),
                                     lineWidth: 1
                                 )
                         )
@@ -665,14 +663,13 @@ public struct FooterSectionView: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 4) {
             GitHubRepoRowButton(
                 isHovered: store.hoveredElementID == "footer.github",
                 onHoverChange: { store.hoveredElementID = $0 ? "footer.github" : nil }
             ) {
                 store.openGitHubRepo()
             }
-            .padding(.bottom, 2)
 
             FooterMenuRowButton(
                 title: "About",
@@ -684,8 +681,8 @@ public struct FooterSectionView: View {
 
             if store.showingAbout {
                 InlineAboutCardView(store: store)
-                    .padding(.horizontal, 4)
-                    .padding(.vertical, 6)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
             }
 
             FooterMenuRowButton(
@@ -701,7 +698,6 @@ public struct FooterSectionView: View {
 }
 
 public struct GitHubRepoRowButton: View {
-    @Environment(\.colorScheme) private var colorScheme
     public let isHovered: Bool
     public let onHoverChange: (Bool) -> Void
     public let action: () -> Void
@@ -719,30 +715,21 @@ public struct GitHubRepoRowButton: View {
     public var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                Image(systemName: "chevron.left.forwardslash.chevron.right")
-                    .font(.system(size: 11.5, weight: .semibold))
-                    .foregroundStyle(.secondary)
-
-                Text("GitHub · Open Source")
-                    .font(.system(size: 12.5, weight: .medium))
+                Text("GitHub repository")
+                    .font(.system(size: 13, weight: .regular))
                     .foregroundStyle(.primary)
 
                 Spacer()
 
-                Image(systemName: "star.fill")
-                    .font(.system(size: 10.5, weight: .semibold))
-                    .foregroundStyle(Color(red: 1.0, green: 0.78, blue: 0.0))
-                    .scaleEffect(isHovered ? 1.12 : 1.0)
+                Image(systemName: "arrow.up.right")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.secondary)
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 6)
             .background(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(Color.primary.opacity(isHovered ? (colorScheme == .dark ? 0.14 : 0.10) : (colorScheme == .dark ? 0.08 : 0.05)))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(isHovered ? 0.22 : 0.10), lineWidth: 0.8)
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(isHovered ? Color.primary.opacity(0.08) : Color.clear)
             )
             .contentShape(Rectangle())
         }
@@ -779,10 +766,10 @@ public struct FooterMenuRowButton: View {
                     .foregroundStyle(.primary)
                 Spacer()
             }
-            .padding(.horizontal, 6)
-            .padding(.vertical, 5)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 6)
             .background(
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .fill(isHovered ? Color.primary.opacity(0.08) : Color.clear)
             )
             .contentShape(Rectangle())
@@ -805,32 +792,26 @@ public struct InlineAboutCardView: View {
                 CyberVisorEmblemView(
                     isActive: store.isActive,
                     isColored: store.settings.coloredMenuBarIcon,
-                    size: 42
+                    size: 40
                 )
 
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: 8) {
                         Text("I'll Be Back")
-                            .font(.system(size: 12.5, weight: .semibold))
+                            .font(.system(size: 13, weight: .medium))
                             .foregroundStyle(.primary)
 
                         Text("v1.0.0 · MIT")
-                            .font(.system(size: 10, weight: .medium, design: .monospaced))
+                            .font(.system(size: 11, weight: .regular, design: .monospaced))
                             .foregroundStyle(.secondary)
-                            .padding(.horizontal, 5)
-                            .padding(.vertical, 1)
-                            .background(
-                                Capsule()
-                                    .fill(Color.primary.opacity(0.08))
-                            )
                     }
 
-                    Text("Free & Open-Source Keep-Awake Utility")
-                        .font(.system(size: 11))
+                    Text("Open-source keep-awake utility")
+                        .font(.system(size: 12, weight: .regular))
                         .foregroundStyle(.secondary)
 
                     Text("© 2026 Anatoli Aliaksandrou")
-                        .font(.system(size: 10))
+                        .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(.tertiary)
                 }
 
@@ -840,27 +821,30 @@ public struct InlineAboutCardView: View {
             Button {
                 store.openGitHubRepo()
             } label: {
-                HStack(spacing: 5) {
-                    Image(systemName: "arrow.up.right.square")
-                        .font(.system(size: 10.5, weight: .semibold))
+                HStack(spacing: 4) {
                     Text("github.com/Alex777x/IllBeBack")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(.primary)
+
+                    Image(systemName: "arrow.up.right")
                         .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 5)
+                .padding(.vertical, 6)
                 .background(
-                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .fill(Color.primary.opacity(0.08))
                 )
             }
             .buttonStyle(.plain)
         }
-        .padding(10)
+        .padding(12)
         .background(
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Color.primary.opacity(0.06))
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(Color.primary.opacity(0.05))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
                 )
         )
@@ -874,8 +858,8 @@ public struct ControlCenterDivider: View {
 
     public var body: some View {
         Rectangle()
-            .fill(Color.primary.opacity(0.09))
+            .fill(Color.primary.opacity(0.08))
             .frame(height: 1)
-            .padding(.horizontal, 14)
+            .padding(.horizontal, 16)
     }
 }

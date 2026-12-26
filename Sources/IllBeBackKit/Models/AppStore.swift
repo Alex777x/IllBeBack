@@ -329,15 +329,15 @@ public final class AppStore: ObservableObject {
         return formatter
     }()
 
-    /// Subtitle displayed directly under "I'll Be Back" when active (e.g. "Active Until 8:45 AM" or "Active Indefinitely").
+    /// Subtitle displayed directly under "I'll Be Back" when active (e.g. "Active until 8:45 AM · 15m left" or "Active indefinitely").
     public var statusSubtitle: String? {
         guard isActive else { return nil }
         if let expiresAt, let remainingSeconds {
             let timeStr = Self.endTimeFormatter.string(from: expiresAt)
             let remStr = Self.formatRemainingShort(remainingSeconds)
-            return "Active Until \(timeStr) · \(remStr)"
+            return "Active until \(timeStr) · \(remStr)"
         }
-        return "Active Indefinitely"
+        return "Active indefinitely"
     }
 
     /// Progress fraction (`0.0 ... 1.0`) for timed durations, or `nil` for indefinite/inactive.
@@ -351,12 +351,12 @@ public final class AppStore: ObservableObject {
         return min(max(remaining / total, 0.0), 1.0)
     }
 
-    /// Active UI accent color: Terminator Cyber-Red when `coloredMenuBarIcon` is ON, or native macOS System Blue when OFF.
+    /// Active UI accent color calibrated for >= 4.5:1 contrast with white text.
     public var accentColor: Color {
         if settings.coloredMenuBarIcon {
-            return Color(red: 1.0, green: 0.231, blue: 0.188) // Cyber-Red #FF3B30
+            return Color(red: 0.851, green: 0.169, blue: 0.129) // Cyber-Red #D92B21 (4.87:1)
         }
-        return Color(red: 0.0, green: 0.478, blue: 1.0) // System Blue #007AFF
+        return Color(red: 0.0, green: 0.431, blue: 0.902) // Calibrated Blue #006EE6 (4.65:1)
     }
 
     public static func formatRemainingShort(_ seconds: TimeInterval) -> String {

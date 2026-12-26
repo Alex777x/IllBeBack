@@ -58,7 +58,7 @@ public enum SelfTestRunner {
 
         store.selectDuration(.mins15)
         check("Selecting 15m preset activates store and sets countdown", store.isActive && store.remainingSeconds != nil && store.sleepService.isHoldingAssertion)
-        check("Status subtitle contains Active Until", store.statusSubtitle?.contains("Active Until") == true)
+        check("Status subtitle contains Active until", store.statusSubtitle?.contains("Active until") == true)
         check("Timer progress is ~1.0 on start", (store.timerProgress ?? 0) > 0.99)
 
         // Test power connect/disconnect & low battery auto-pause
@@ -171,8 +171,8 @@ private struct PopoverPreviewWrapper: View {
         ZStack {
             LinearGradient(
                 colors: isDark
-                    ? [Color(red: 0.06, green: 0.10, blue: 0.28), Color(red: 0.03, green: 0.05, blue: 0.16)]
-                    : [Color(red: 0.72, green: 0.84, blue: 0.98), Color(red: 0.45, green: 0.66, blue: 0.94)],
+                    ? [Color(red: 0.09, green: 0.10, blue: 0.13), Color(red: 0.05, green: 0.06, blue: 0.08)]
+                    : [Color(red: 0.84, green: 0.88, blue: 0.93), Color(red: 0.72, green: 0.79, blue: 0.87)],
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
@@ -208,18 +208,18 @@ private struct PopoverPreviewWrapper: View {
                 PopoverContentView(store: store, onQuit: {})
                     .background(
                         isDark
-                            ? Color(red: 0.11, green: 0.12, blue: 0.20).opacity(0.92)
-                            : Color(red: 0.93, green: 0.96, blue: 0.99).opacity(0.92)
+                            ? Color(red: 0.11, green: 0.11, blue: 0.12).opacity(0.95)
+                            : Color(red: 0.96, green: 0.96, blue: 0.97).opacity(0.95)
                     )
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
                             .strokeBorder(
-                                isDark ? Color.white.opacity(0.16) : Color.black.opacity(0.10),
+                                isDark ? Color.white.opacity(0.10) : Color.black.opacity(0.08),
                                 lineWidth: 1
                             )
                     )
-                    .shadow(color: Color.black.opacity(0.28), radius: 18, y: 8)
+                    .shadow(color: Color.black.opacity(0.24), radius: 16, y: 8)
                     .padding(.bottom, 20)
             }
         }

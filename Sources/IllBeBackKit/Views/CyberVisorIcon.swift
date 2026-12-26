@@ -123,26 +123,16 @@ public struct CyberVisorEmblemView: View {
                 .fill(
                     LinearGradient(
                         colors: [
-                            Color(red: 0.16, green: 0.17, blue: 0.20),
-                            Color(red: 0.08, green: 0.09, blue: 0.11)
+                            Color(red: 0.14, green: 0.14, blue: 0.15),
+                            Color(red: 0.09, green: 0.09, blue: 0.10)
                         ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
+                        startPoint: .top,
+                        endPoint: .bottom
                     )
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
-                        .strokeBorder(
-                            LinearGradient(
-                                colors: [
-                                    Color.white.opacity(0.28),
-                                    Color.blue.opacity(0.45)
-                                ],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            ),
-                            lineWidth: 1
-                        )
+                        .strokeBorder(Color.white.opacity(0.14), lineWidth: 1)
                 )
 
             Canvas { context, canvasSize in
@@ -175,25 +165,26 @@ public struct CyberVisorEmblemView: View {
 
                 context.fill(visor, with: .color(Color.white.opacity(0.92)))
 
-                let eyeAccent = Color(red: 1.0, green: 0.20, blue: 0.16)
+                let showRedEye = isActive && isColored
+                let eyeAccent = showRedEye
+                    ? Color(red: 0.851, green: 0.169, blue: 0.129)
+                    : Color(red: 0.14, green: 0.14, blue: 0.15)
                 let eyeCenter = CGPoint(x: w * 0.31, y: h * 0.51)
-                let glowRect = CGRect(x: eyeCenter.x - w * 0.11, y: eyeCenter.y - w * 0.11, width: w * 0.22, height: w * 0.22)
-                context.fill(Path(ellipseIn: glowRect), with: .color(eyeAccent.opacity(0.42)))
 
                 let eyeRect = CGRect(x: eyeCenter.x - w * 0.065, y: eyeCenter.y - w * 0.065, width: w * 0.13, height: w * 0.13)
                 context.fill(Path(ellipseIn: eyeRect), with: .color(eyeAccent))
 
                 let pupilRect = CGRect(x: eyeCenter.x - w * 0.025, y: eyeCenter.y - w * 0.025, width: w * 0.05, height: w * 0.05)
-                context.fill(Path(ellipseIn: pupilRect), with: .color(.white))
+                context.fill(Path(ellipseIn: pupilRect), with: .color(showRedEye ? .white : Color.white.opacity(0.85)))
 
                 let hudRect = CGRect(x: w * 0.59, y: h * 0.49, width: w * 0.17, height: h * 0.045)
                 context.fill(
                     Path(roundedRect: hudRect, cornerRadius: h * 0.022),
-                    with: .color(eyeAccent.opacity(0.85))
+                    with: .color(eyeAccent.opacity(showRedEye ? 0.9 : 0.45))
                 )
             }
         }
         .frame(width: size, height: size)
-        .shadow(color: Color.black.opacity(0.22), radius: 4, y: 2)
+        .shadow(color: Color.black.opacity(0.12), radius: 2, y: 1)
     }
 }
